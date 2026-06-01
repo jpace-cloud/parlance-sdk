@@ -1,0 +1,39 @@
+{
+  "name": "@parlance/sdk",
+  "version": "0.1.0",
+  "description": "Client SDK for the Parlance API — consumed by every parlance extension.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "9.28.0",
+    "@types/node": "22.15.21",
+    "eslint": "9.28.0",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.33.1",
+    "vitest": "4.1.8"
+  },
+  "keywords": [
+    "parlance",
+    "sdk",
+    "design-systems",
+    "accessibility"
+  ],
+  "license": "MIT"
+}
