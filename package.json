@@ -1,6 +1,6 @@
 {
   "name": "@parlance/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Client SDK for the Parlance API — consumed by every parlance extension.",
   "type": "module",
   "main": "./dist/index.js",

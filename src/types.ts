@@ -8,7 +8,7 @@
  * The `& Record<never, never>` trick keeps string literals in IDE autocomplete
  * while still accepting arbitrary strings (future-proof).
  */
-export type Origin = ('figma' | 'sketch' | 'adobe-xd' | 'penpot' | 'zeplin' | 'manual') | (string & Record<never, never>);
+export type Origin = ('figma' | 'code' | 'manual') | (string & Record<never, never>);
 
 // ---------------------------------------------------------------------------
 // Project
@@ -28,8 +28,8 @@ export interface Project {
 // Contract
 // ---------------------------------------------------------------------------
 
-export type ContractCategory = 'atom' | 'molecule' | 'organism' | 'template' | 'custom';
-export type ContractStatus = 'draft' | 'proposed' | 'agreed' | 'divergent';
+export type ContractCategory = ('atom' | 'molecule' | 'organism' | 'template' | 'page') | (string & Record<never, never>);
+export type ContractStatus = 'draft' | 'active' | 'archived' | 'deprecated';
 
 /** Platform-specific implementation detail embedded in a contract detail response. */
 export interface PlatformSpec {
@@ -52,6 +52,7 @@ export interface ContractStandardsSummary {
 export interface EmbeddedGlossaryTerm {
   name: string;
   raw_value: string;
+  description: string | null;
   category: string;
   translations: Record<string, string>;
 }
@@ -108,6 +109,9 @@ export interface GlossaryTerm {
   id: string;
   name: string;
   raw_value: string;
+  /** Human description of the token (platform `glossary_values.description`); null when unset. */
+  description: string | null;
+  /** The parent glossary's type (spacing, colour, typography, …). */
   category: string;
   translations: Record<string, string>;
   created_at: string;
@@ -118,6 +122,7 @@ export interface GlossaryTerm {
 export interface GlossaryTermInput {
   name: string;
   raw_value: string;
+  description?: string;
   category?: string;
 }
 
