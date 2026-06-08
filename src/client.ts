@@ -20,7 +20,7 @@ import type {
 export interface ParlanceClientConfig {
   /** Parlance API key (Bearer token). */
   apiKey: string;
-  /** Override the API base URL. Defaults to https://api.parlance.business */
+  /** Override the API base URL. Defaults to https://api.parlancelabs.net */
   baseUrl?: string;
   /** Identifies the caller, e.g. 'vscode-extension/0.2.0'. Sent as X-Parlance-Client. */
   clientName: string;
@@ -49,7 +49,7 @@ export class ParlanceClient {
 
   constructor(config: ParlanceClientConfig) {
     this.apiKey = config.apiKey;
-    this.baseUrl = (config.baseUrl ?? 'https://api.parlance.business').replace(/\/$/, '');
+    this.baseUrl = (config.baseUrl ?? 'https://api.parlancelabs.net').replace(/\/$/, '');
     this.clientName = config.clientName;
     this._fetch = config.fetch ?? globalThis.fetch.bind(globalThis);
   }
