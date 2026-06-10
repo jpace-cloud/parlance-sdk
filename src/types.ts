@@ -130,7 +130,7 @@ export interface GlossaryTermInput {
 // AuditResult
 // ---------------------------------------------------------------------------
 
-export type AuditSeverity = 'error' | 'warning' | 'info';
+export type AuditSeverity = 'critical' | 'error' | 'warning' | 'info';
 
 /** A single audit finding sent to POST /api/v1/projects/:id/audit-results */
 export interface AuditResultItem {
@@ -139,11 +139,17 @@ export interface AuditResultItem {
   message: string;
   file_path?: string;
   element_selector?: string;
+  /** Concrete remediation for this finding, persisted server-side. */
+  suggested_fix?: string;
 }
 
 /** The input payload for pushAuditResults */
 export interface AuditResultInput {
   results: AuditResultItem[];
+  /** The audited page URL — recorded as the audit's target server-side. */
+  page_url?: string;
+  /** Overall audit score 0–100 — recorded as the audit's overall score. */
+  score?: number;
 }
 
 /** Response from pushAuditResults (POST audit-results returns 201 with `{ inserted: number }`) */
