@@ -1,6 +1,6 @@
 # @parlance/sdk
 
-Client SDK for the [Parlance](https://parlance.business) API. Consumed by every parlance extension (MCP server, VS Code extension, browser extension, Figma plugin).
+Client SDK for the [Parlance](https://parlancelabs.net) API. Consumed by every parlance extension (MCP server, VS Code extension, browser extension, Figma plugin).
 
 ## Installation
 
