@@ -155,7 +155,7 @@ describe('getContractDetail', () => {
   it('calls GET /api/v1/projects/:id/contracts/:cid', async () => {
     const detail = {
       id: 'c1', name: 'Button', description: null, category: 'atom',
-      status: 'agreed', design_intent: {}, origin: null,
+      status: 'active', design_intent: {}, origin: null,
       platform_specs: [], standards: null, glossary_terms: [],
       created_at: '', updated_at: '',
     };
@@ -193,17 +193,17 @@ describe('updateContract', () => {
   it('calls PUT /api/v1/projects/:id/contracts/:cid with partial body', async () => {
     const updated = {
       id: 'c1', name: 'Button Updated', description: null, category: 'atom',
-      status: 'agreed', design_intent: {}, origin: null,
+      status: 'active', design_intent: {}, origin: null,
       platform_specs: [], standards: null, glossary_terms: [],
       created_at: '', updated_at: '',
     };
     const fakeFetch = makeFetch(200, { data: updated, error: null });
     const c = client(fakeFetch);
-    await c.updateContract('proj-1', 'c1', { status: 'agreed' });
+    await c.updateContract('proj-1', 'c1', { status: 'active' });
     const [url, init] = (fakeFetch as ReturnType<typeof vi.fn>).mock.calls[0] as [string, RequestInit];
     expect(url).toBe('https://api.parlance.example/api/v1/projects/proj-1/contracts/c1');
     expect(init.method).toBe('PUT');
-    expect(JSON.parse(init.body as string)).toEqual({ status: 'agreed' });
+    expect(JSON.parse(init.body as string)).toEqual({ status: 'active' });
   });
 });
 
