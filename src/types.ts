@@ -29,7 +29,19 @@ export interface Project {
 // ---------------------------------------------------------------------------
 
 export type ContractCategory = ('atom' | 'molecule' | 'organism' | 'template' | 'page') | (string & Record<never, never>);
-export type ContractStatus = 'draft' | 'active' | 'archived' | 'deprecated';
+
+/**
+ * Canonical contract statuses.
+ *
+ * SOURCE OF TRUTH: the platform's `contract_status` Postgres enum and
+ * `@parlance/shared-types` `ContractStatusSchema` (repo `jpace-cloud/parlance`).
+ * This is hand-mirrored here because the SDK does not depend on the platform —
+ * `tests/contract.test.ts` drift-checks these values against the platform's real
+ * definitions when that repo is available, so a divergence (e.g. the old
+ * `'agreed'`) fails CI instead of shipping silently.
+ */
+export const CONTRACT_STATUSES = ['draft', 'active', 'archived', 'deprecated'] as const;
+export type ContractStatus = (typeof CONTRACT_STATUSES)[number];
 
 /** Platform-specific implementation detail embedded in a contract detail response. */
 export interface PlatformSpec {
