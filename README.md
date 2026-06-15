@@ -52,7 +52,7 @@ try {
   if (err instanceof ParlanceAuthError) {
     // 401 — invalid or revoked API key
   } else if (err instanceof ParlanceApiError) {
-    console.error(err.status, err.message, err.code);
+    console.error(err.status, err.message);
   }
 }
 ```
