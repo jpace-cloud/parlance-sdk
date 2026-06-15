@@ -3,6 +3,8 @@ export type { ParlanceClientConfig } from './client.js';
 
 export { ParlanceApiError, ParlanceAuthError } from './errors.js';
 
+export { CONTRACT_STATUSES } from './types.js';
+
 export type {
   Origin,
   Project,
