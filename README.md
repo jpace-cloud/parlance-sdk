@@ -5,6 +5,12 @@ Client SDK for the [Parlance](https://parlancelabs.net) API. Consumed by every p
 ## Installation
 
 ```bash
+npm install @parlance/sdk
+```
+
+Or pin a specific commit directly from git (alternative, e.g. for pre-release builds):
+
+```bash
 npm install git+ssh://git@github.com/jpace-cloud/parlance-sdk.git#<commit-sha>
 ```
 
@@ -69,4 +75,4 @@ npm run typecheck
 
 ## Licence
 
-MIT
+Copyright (c) 2026 Parlance Labs. All rights reserved. See [LICENSE.txt](./LICENSE.txt).

@@ -19,7 +19,20 @@
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jpace-cloud/parlance-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jpace-cloud/parlance-sdk/issues"
+  },
+  "homepage": "https://parlancelabs.net",
+  "author": "Parlance Labs",
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
     "@eslint/js": "9.28.0",
@@ -35,5 +48,5 @@
     "design-systems",
     "accessibility"
   ],
-  "license": "MIT"
+  "license": "SEE LICENSE IN LICENSE.txt"
 }
