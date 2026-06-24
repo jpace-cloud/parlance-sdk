@@ -1,11 +1,11 @@
-# @parlance/sdk
+# @parlancelabs/sdk
 
 Client SDK for the [Parlance](https://parlancelabs.net) API. Consumed by every parlance extension (MCP server, VS Code extension, browser extension, Figma plugin).
 
 ## Installation
 
 ```bash
-npm install @parlance/sdk
+npm install @parlancelabs/sdk
 ```
 
 Or pin a specific commit directly from git (alternative, e.g. for pre-release builds):
@@ -17,7 +17,7 @@ npm install git+ssh://git@github.com/jpace-cloud/parlance-sdk.git#<commit-sha>
 ## Usage
 
 ```ts
-import { ParlanceClient, ParlanceApiError, ParlanceAuthError } from '@parlance/sdk';
+import { ParlanceClient, ParlanceApiError, ParlanceAuthError } from '@parlancelabs/sdk';
 
 const client = new ParlanceClient({
   apiKey: 'your-api-key',
@@ -50,7 +50,7 @@ const contracts = await client.getContracts(projects[0].id);
 ## Error handling
 
 ```ts
-import { ParlanceAuthError, ParlanceApiError } from '@parlance/sdk';
+import { ParlanceAuthError, ParlanceApiError } from '@parlancelabs/sdk';
 
 try {
   await client.listProjects();

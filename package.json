@@ -1,5 +1,5 @@
 {
-  "name": "@parlance/sdk",
+  "name": "@parlancelabs/sdk",
   "version": "0.2.0",
   "description": "Client SDK for the Parlance API — consumed by every parlance extension.",
   "type": "module",
