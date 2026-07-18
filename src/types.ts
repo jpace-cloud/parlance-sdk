@@ -161,7 +161,7 @@ export interface AuditResult {
 // Validation
 // ---------------------------------------------------------------------------
 
-/** Colour in RGBA 0–255 format */
+/** Colour in RGBA 0–1 floats (Figma-native) */
 export interface DesignColor {
   r: number;
   g: number;
