@@ -22,6 +22,12 @@ export interface Project {
   platforms: string[];
   created_at: string;
   updated_at: string;
+  /**
+   * The workspace this project belongs to. Present on newer API responses so
+   * consultants can disambiguate same-named projects across client workspaces;
+   * omitted by older API versions, so treat as optional.
+   */
+  workspace?: { id: string; name: string };
 }
 
 // ---------------------------------------------------------------------------
